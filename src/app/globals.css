@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #faf8f4;
+  --surface: #f2eee7;
+  --surface-elevated: #ffffff;
+  --ink: #161412;
+  --ink-secondary: #4a453e;
+  --ink-tertiary: #635c52;
+  --accent: #7f5b1e;
+  --accent-ink: #faf8f4;
+  --line: rgba(22, 20, 18, 0.11);
+  --line-strong: rgba(22, 20, 18, 0.24);
+  --danger: #9f2d20;
+  --hero-scrim-center: rgba(250, 248, 244, 0.9);
+  --hero-scrim-edge: rgba(250, 248, 244, 0.97);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0f0e0d;
+  --surface: #161412;
+  --surface-elevated: #1e1b18;
+  --ink: #f4f1ec;
+  --ink-secondary: #b8b1a6;
+  --ink-tertiary: #9e978d;
+  --accent: #c9a96e;
+  --accent-ink: #0f0e0d;
+  --line: rgba(244, 241, 236, 0.11);
+  --line-strong: rgba(244, 241, 236, 0.24);
+  --danger: #e58a82;
+  --hero-scrim-center: rgba(15, 14, 13, 0.68);
+  --hero-scrim-edge: rgba(15, 14, 13, 0.96);
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-tertiary: var(--ink-tertiary);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-danger: var(--danger);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111216 !important;
+  }
+}

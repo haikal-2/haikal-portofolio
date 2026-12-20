@@ -1,21 +1,22 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   color-scheme: dark;
-  --bg: #100F0E;
+  --bg: #100f0e;
   --bg-surface: #171513;
-  --bg-surface-hover: #1E1B18;
-  --ink: #F4F1EC;
-  --ink-secondary: #B0AAA0;
-  --ink-tertiary: #9E978D;
-  --accent: #C9A96E;
+  --bg-surface-hover: #1e1b18;
+  --ink: #f4f1ec;
+  --ink-secondary: #b0aaa0;
+  --ink-tertiary: #9e978d;
+  --accent: #c9a96e;
   --line: rgba(244, 241, 236, 0.1);
   --line-strong: rgba(244, 241, 236, 0.22);
-  --danger: #E58A82;
+  --danger: #e58a82;
 }
 
 @theme {
-  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans:
+    'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
