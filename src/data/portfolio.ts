@@ -530,7 +530,71 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
 ];
 
+export interface FocusArea {
+  id: 'fullstack' | 'ai' | 'android' | 'ui' | 'leadership';
+  index: string;
+  label: string;
+  title: string;
+  description: string;
+  note: string;
+  stackLine: string;
+}
+
+export const FOCUS_AREAS: FocusArea[] = [
+  {
+    id: 'fullstack',
+    index: '01',
+    label: 'Full-Stack Web',
+    title: 'Full-Stack Web',
+    description:
+      'Building end-to-end web applications from PostgreSQL or MySQL schemas, authentication, and APIs through responsive interfaces. Demonstrated in PMII Sainskaba, Rumah Butik, and Badal Umroh.',
+    note: 'Focused on clean schema validation, Argon2 auth, and gated private file storage.',
+    stackLine: 'Next.js · React · TypeScript · Laravel · PostgreSQL · Supabase',
+  },
+  {
+    id: 'ai',
+    index: '02',
+    label: 'Applied AI & RAG',
+    title: 'Applied AI & RAG',
+    description:
+      'Designing retrieval-augmented assistants grounded in real documents via Hybrid RAG (BM25 + dense vectors) with inline citations and human review queues, built in Asisten AI Fikih and SpekCerdas AI.',
+    note: 'Internal retrieval evaluation recorded 100% Hit@4 and 0.9667 MRR on 521 validated chunks.',
+    stackLine: 'Python · FastAPI · LangChain · ChromaDB · FAISS · scikit-learn',
+  },
+  {
+    id: 'android',
+    index: '03',
+    label: 'Android Kotlin',
+    title: 'Native Android (Secondary)',
+    description:
+      'Developing native Android applications with Kotlin, Jetpack Compose, Room local persistence, and Google ML Kit features alongside primary full-stack web work.',
+    note: 'Enables shipping connected experiences across web and native mobile clients.',
+    stackLine: 'Kotlin · Jetpack Compose · Room · Google ML Kit',
+  },
+  {
+    id: 'ui',
+    index: '04',
+    label: 'UI & Accessibility',
+    title: 'UI & Accessibility',
+    description:
+      'Focusing on clear visual hierarchy, WCAG 2.2 AA contrast in light and dark modes, full keyboard navigation, and responsive layouts from 360px phones to wide desktops.',
+    note: 'Verified with automated axe-core audits, keyboard-only traversal, and JS-disabled rendering.',
+    stackLine: 'Tailwind CSS · Next.js · Figma · Playwright · axe-core',
+  },
+  {
+    id: 'leadership',
+    index: '05',
+    label: 'Organizations',
+    title: 'Leadership & Collaboration',
+    description:
+      'Serving as Secretary General at PMII Rayon Sains dan Teknologi (UIN SGD Bandung), with prior leadership roles at ISPPA and WA Tarbiatul Adab coordinating schedules, records, and teams.',
+    note: 'Supports structured communication and documentation across engineering projects.',
+    stackLine: 'PMII Saintek · Sulbiee Hijab · ISPPA · WA Tarbiatul Adab',
+  },
+];
+
 export const NAV_ITEMS = [
+  { href: '/#profile', label: 'Profile' },
   { href: '/#projects', label: 'Projects' },
   { href: '/#experience', label: 'Experience' },
   { href: '/#skills', label: 'Skills' },

@@ -6,6 +6,7 @@ test('home renders key sections, switches theme, and passes axe WCAG AA', async 
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
     'Muhammad Haikal Fadhil Imani'
   );
+  await expect(page.getByRole('heading', { name: 'Profile and focus areas' })).toBeAttached();
   await expect(page.getByRole('heading', { name: 'Featured Projects' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Experience & Organizations' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Skills' })).toBeVisible();
@@ -16,6 +17,10 @@ test('home renders key sections, switches theme, and passes axe WCAG AA', async 
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
     .analyze();
   expect(results.violations).toEqual([]);
+
+  // Toggle focus tab in standalone profile stage
+  await page.getByRole('tab', { name: /Applied AI & RAG/i }).click();
+  await expect(page.locator('#focus-tabpanel h3')).toContainText('Applied AI & RAG');
 
   // Toggle theme and verify class flips
   const beforeDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
@@ -50,6 +55,7 @@ test('serves critical content with JavaScript disabled', async ({ browser }) => 
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
     'Muhammad Haikal Fadhil Imani'
   );
+  await expect(page.getByRole('heading', { name: 'Profile and focus areas' })).toBeAttached();
   await expect(page.getByRole('heading', { name: 'Featured Projects' })).toBeVisible();
   await ctx.close();
 });

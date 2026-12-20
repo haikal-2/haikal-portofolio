@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import heroBgDesktop from '@/assets/hero_window_bg.webp';
-import portraitSmall from '@/assets/haikal_editorial_color-440.webp';
+import { FocusStage } from '@/components/FocusStage';
 import {
   CERTIFICATIONS,
   EDUCATION_HISTORY,
@@ -18,108 +18,105 @@ import { WRITING_ARTICLES } from '@/data/writing';
 export default function HomePage() {
   return (
     <>
-      {/* Hero — 100% SSR HTML, zero opacity:0 mount delay for instant mobile LCP */}
+      {/* Hero — Centered cinematic poster composition (100% SSR HTML, zero LCP opacity delay) */}
       <section
         id="hero"
-        className="relative flex min-h-[min(92svh,780px)] flex-col justify-between overflow-hidden bg-bg text-ink"
+        className="relative flex min-h-[min(100svh,840px)] flex-col justify-between overflow-hidden bg-bg text-ink"
       >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden dark:block">
           <Image
             src={heroBgDesktop}
             alt=""
             fill
+            priority
             sizes="100vw"
-            quality={68}
-            className="object-cover object-right opacity-75 select-none"
+            className="object-cover object-center opacity-80 select-none md:object-right"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse 75% 70% at 50% 48%, rgba(15,14,13,0.72) 0%, rgba(15,14,13,0.56) 52%, rgba(15,14,13,0.92) 100%)',
+                'radial-gradient(ellipse 75% 70% at 50% 48%, rgba(15,14,13,0.68) 0%, rgba(15,14,13,0.52) 52%, rgba(15,14,13,0.88) 100%)',
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(15,14,13,0.65) 0%, transparent 25%, transparent 72%, #0f0e0d 100%)',
+                'linear-gradient(180deg, rgba(15,14,13,0.65) 0%, transparent 24%, transparent 72%, #0f0e0d 100%)',
             }}
           />
         </div>
 
         <div className="h-16 shrink-0" aria-hidden="true" />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 grid-cols-1 items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-16">
-          <div className="lg:col-span-8">
-            <p className="text-sm font-semibold text-accent">{PROFILE.positioning}</p>
+        <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 py-16 text-center sm:px-8">
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-ink-secondary sm:text-sm">
+            {PROFILE.fullName}
+          </p>
 
-            <h1 className="mt-3 text-[clamp(2.35rem,5.4vw,4.25rem)] font-extrabold leading-[1.06] tracking-[-0.035em] text-ink">
-              {PROFILE.fullName}
-            </h1>
+          <h1 className="mt-3 text-[clamp(3.6rem,13vw,9.25rem)] font-extrabold leading-[0.88] tracking-[-0.045em] text-ink">
+            <span className="sr-only">{PROFILE.fullName} - </span>
+            HAIKAL
+          </h1>
 
-            <p className="mt-5 max-w-[60ch] text-pretty text-base leading-[1.7] text-ink-secondary sm:text-lg">
-              {PROFILE.summary}
-            </p>
+          <p className="mt-5 text-sm font-semibold text-accent sm:text-base">
+            {PROFILE.positioning}
+          </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-              <Link
-                href="/#projects"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-md bg-ink px-5 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-accent-ink"
-              >
-                View Projects
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <a
-                href={PORTFOLIO_LINKS.cvPdf}
-                download="CV_Muhammad_Haikal_Fadhil_Imani.pdf"
-                className="inline-flex min-h-[46px] items-center rounded-md border border-line-strong px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
-              >
-                Download CV
-              </a>
-              <a
-                href={PORTFOLIO_LINKS.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center gap-1 px-2 text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
-              >
-                GitHub
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-              <a
-                href={PORTFOLIO_LINKS.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center gap-1 px-2 text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
-              >
-                LinkedIn
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+          <p className="mt-2.5 max-w-[56ch] text-pretty text-sm leading-[1.7] text-ink-secondary sm:text-[15px]">
+            {PROFILE.summary}
+          </p>
 
-          <div className="mx-auto w-full max-w-[260px] lg:col-span-4 lg:max-w-[310px]">
-            <div className="overflow-hidden rounded-xl border border-line bg-surface">
-              <Image
-                src={portraitSmall}
-                alt="Portrait of Muhammad Haikal Fadhil Imani"
-                width={310}
-                height={413}
-                priority
-                fetchPriority="high"
-                className="aspect-[3/4] w-full object-cover object-top"
-              />
-            </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <Link
+              href="/#projects"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-md bg-ink px-6 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:text-accent-ink"
+            >
+              View Projects
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a
+              href={PORTFOLIO_LINKS.cvPdf}
+              download="CV_Muhammad_Haikal_Fadhil_Imani.pdf"
+              className="inline-flex min-h-[46px] items-center rounded-md border border-line-strong px-5 text-sm font-semibold text-ink transition-colors hover:border-ink"
+            >
+              Download CV
+            </a>
+            <a
+              href={PORTFOLIO_LINKS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[46px] items-center gap-1 px-2 text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
+            >
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={PORTFOLIO_LINKS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[46px] items-center gap-1 px-2 text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
+            >
+              LinkedIn
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-7 sm:px-8">
-          <div className="flex flex-col items-start justify-between gap-2 border-t border-line pt-5 text-xs text-ink-tertiary sm:flex-row sm:items-center sm:text-sm">
+          <div className="flex flex-col items-center justify-between gap-2 border-t border-line pt-5 text-xs text-ink-tertiary sm:flex-row sm:text-sm">
             <p>{PROFILE.institution}</p>
+            <p className="hidden text-center lg:block">
+              Next.js · React · TypeScript · PostgreSQL · FastAPI · Kotlin
+            </p>
             <p>{PROFILE.location}</p>
           </div>
         </div>
       </section>
+
+      {/* Standalone Interactive Profile / Focus Stage */}
+      <FocusStage />
 
       {/* Featured Projects (max 4 high-signal case studies + compact archive row) */}
       <section

@@ -4,6 +4,7 @@ import {
   EDUCATION_HISTORY,
   EXPERIENCE_LIST,
   FEATURED_PROJECTS,
+  FOCUS_AREAS,
   PORTFOLIO_LINKS,
   SECONDARY_PROJECTS,
   SKILL_GROUPS,
@@ -43,6 +44,7 @@ describe('portfolio data integrity', () => {
 
   it('keeps experience, education, certifications, and writing scaffolds complete', () => {
     expect(EXPERIENCE_LIST).toHaveLength(4);
+    expect(FOCUS_AREAS).toHaveLength(5);
     expect(EDUCATION_HISTORY).toHaveLength(2);
     expect(CERTIFICATIONS).toHaveLength(5);
     expect(WRITING_ARTICLES).toHaveLength(3);
