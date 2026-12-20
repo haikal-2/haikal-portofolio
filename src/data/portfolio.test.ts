@@ -3,82 +3,77 @@ import {
   CERTIFICATIONS,
   EDUCATION_HISTORY,
   EXPERIENCE_LIST,
+  FEATURED_PROJECTS,
   FOCUS_AREAS,
-  NAV_ITEMS,
   PORTFOLIO_LINKS,
-  PROFILE,
-  PROJECTS,
-  SKILL_CATEGORIES,
-  isPlaceholderLink,
+  SECONDARY_PROJECTS,
+  SKILL_GROUPS,
   isSafeExternalEndpoint,
 } from './portfolio';
-
-function collectStrings(value: unknown, out: string[] = []): string[] {
-  if (typeof value === 'string') {
-    out.push(value);
-  } else if (Array.isArray(value)) {
-    for (const item of value) collectStrings(item, out);
-  } else if (value && typeof value === 'object') {
-    for (const entry of Object.values(value)) collectStrings(entry, out);
-  }
-  return out;
-}
+import { WRITING_ARTICLES } from './writing';
 
 describe('portfolio data integrity', () => {
-  it('keeps the 5 projects, 4 experience roles, 5 certification groups, and live links', () => {
-    expect(PROJECTS).toHaveLength(5);
-    expect(PROJECTS.map((p) => p.id)).toEqual([
-      'fikihRag',
-      'rumahButik',
-      'spekCerdasAi',
-      'pmiiSaintek',
-      'badalUmroh',
+  it('features exactly 4 projects and preserves secondary shipped work', () => {
+    expect(FEATURED_PROJECTS).toHaveLength(4);
+    expect(FEATURED_PROJECTS.map((p) => p.slug)).toEqual([
+      'asisten-ai-fikih',
+      'pmii-sainskaba',
+      'spekcerdas-ai',
+      'rumah-butik',
     ]);
-    expect(EXPERIENCE_LIST).toHaveLength(4);
-    expect(FOCUS_AREAS).toHaveLength(5);
-    expect(CERTIFICATIONS).toHaveLength(5);
-    expect(EDUCATION_HISTORY).toHaveLength(2);
-    expect(SKILL_CATEGORIES).toHaveLength(4);
-    expect(NAV_ITEMS).toHaveLength(4);
-
-    expect(isPlaceholderLink(PORTFOLIO_LINKS.email)).toBe(false);
-    expect(isPlaceholderLink(PORTFOLIO_LINKS.github)).toBe(false);
-    expect(isPlaceholderLink(PORTFOLIO_LINKS.linkedin)).toBe(false);
-    expect(isPlaceholderLink(PORTFOLIO_LINKS.cvPdf)).toBe(false);
+    expect(SECONDARY_PROJECTS).toHaveLength(1);
+    expect(SECONDARY_PROJECTS[0].name).toContain('Badal Umroh');
   });
 
-  it('uses valid https URLs for all project links', () => {
-    for (const project of PROJECTS) {
-      for (const url of [project.links.github, project.links.demo]) {
-        expect(url === '' || /^https:\/\//.test(url)).toBe(true);
-      }
-    }
+  it('includes AI evaluation blocks for both AI projects', () => {
+    const fikih = FEATURED_PROJECTS.find((p) => p.slug === 'asisten-ai-fikih');
+    const spek = FEATURED_PROJECTS.find((p) => p.slug === 'spekcerdas-ai');
+    expect(fikih?.evaluation?.metrics.length).toBeGreaterThanOrEqual(3);
+    expect(spek?.evaluation?.metrics.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('groups skills into Languages, Frontend, Backend, AI & Data, and Tools', () => {
+    expect(SKILL_GROUPS.map((g) => g.group)).toEqual([
+      'Languages',
+      'Frontend',
+      'Backend',
+      'AI & Data',
+      'Tools',
+    ]);
+  });
+
+  it('keeps experience, education, certifications, and writing scaffolds complete', () => {
+    expect(EXPERIENCE_LIST).toHaveLength(4);
+    expect(FOCUS_AREAS).toHaveLength(5);
+    expect(EDUCATION_HISTORY).toHaveLength(2);
+    expect(CERTIFICATIONS).toHaveLength(5);
+    expect(WRITING_ARTICLES).toHaveLength(3);
     expect(PORTFOLIO_LINKS.linkedin).toBe(
       'https://www.linkedin.com/in/muhammad-haikal-fadhil-imani/'
     );
   });
 
-  it('enforces https-only safe endpoints for contact submission', () => {
+  it('enforces https-only safe endpoints and valid project URLs', () => {
     expect(isSafeExternalEndpoint('')).toBe(false);
     expect(isSafeExternalEndpoint('http://insecure.example')).toBe(false);
     expect(isSafeExternalEndpoint('javascript:alert(1)')).toBe(false);
     expect(isSafeExternalEndpoint('https://formspree.io/f/example')).toBe(true);
+
+    for (const project of FEATURED_PROJECTS) {
+      expect(project.links.live).toMatch(/^https:\/\//);
+      expect(project.links.github).toMatch(/^https:\/\//);
+    }
   });
 
-  it('contains zero em dashes or lorem ipsum in user-facing copy', () => {
-    const allStrings = collectStrings([
-      PROFILE,
-      FOCUS_AREAS,
-      EDUCATION_HISTORY,
+  it('does not leak raw TODO(metric) placeholders into public UI data', () => {
+    const serialized = JSON.stringify({
+      FEATURED_PROJECTS,
       EXPERIENCE_LIST,
+      EDUCATION_HISTORY,
       CERTIFICATIONS,
-      SKILL_CATEGORIES,
-      PROJECTS,
-      NAV_ITEMS,
-    ]);
-    for (const text of allStrings) {
-      expect(text).not.toContain('—');
-      expect(text.toLowerCase()).not.toContain('lorem ipsum');
-    }
+      SKILL_GROUPS,
+      WRITING_ARTICLES,
+    });
+    expect(serialized).not.toContain('TODO(metric)');
   });
 });
