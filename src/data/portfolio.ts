@@ -425,9 +425,97 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export interface FocusArea {
+  id: 'fullstack' | 'ai' | 'android' | 'ui' | 'leadership';
+  index: string;
+  label: LocalizedText;
+  title: LocalizedText;
+  description: LocalizedText;
+  note: LocalizedText;
+  stackLine: string;
+}
+
+export const FOCUS_AREAS: FocusArea[] = [
+  {
+    id: 'fullstack',
+    index: '01',
+    label: { id: 'Full-Stack Web', en: 'Full-Stack Web' },
+    title: { id: 'Full-Stack Web', en: 'Full-Stack Web' },
+    description: {
+      id: 'Merancang dan membangun aplikasi web lengkap dari struktur database PostgreSQL atau MySQL, autentikasi, API, sampai antarmuka siap pakai. Dipraktikkan di Rumah Butik, PMII Sainskaba, dan Badal Umroh.',
+      en: 'Designing and shipping end-to-end web apps from PostgreSQL or MySQL schemas, auth, and APIs through responsive interfaces. Applied in Rumah Butik, PMII Sainskaba, and Badal Umroh.',
+    },
+    note: {
+      id: 'Fokus pada struktur kode yang rapi, validasi skema data, dan penyimpanan dokumen privat.',
+      en: 'Focused on maintainable structure, schema validation, and private file storage.',
+    },
+    stackLine: 'Next.js · React · TypeScript · Laravel · PostgreSQL · Supabase',
+  },
+  {
+    id: 'ai',
+    index: '02',
+    label: { id: 'Applied AI & RAG', en: 'Applied AI & RAG' },
+    title: { id: 'Applied AI & RAG', en: 'Applied AI & RAG' },
+    description: {
+      id: 'Membangun asisten AI yang merujuk dokumen asli lewat Hybrid RAG (BM25 + vektor) agar jawaban bisa diverifikasi, lengkap dengan sitasi inline dan antrean audit manusia pada Asisten AI Fikih.',
+      en: 'Building AI assistants grounded in source documents via Hybrid RAG (BM25 + vectors) with inline citations and human review queues, demonstrated in Asisten AI Fikih.',
+    },
+    note: {
+      id: 'Tercatat evaluasi retrieval Hit@4 100% dan MRR 0.9667 pada korpus 521 chunk.',
+      en: 'Evaluated at 100% Hit@4 and 0.9667 MRR across a 521-chunk corpus.',
+    },
+    stackLine: 'Python · FastAPI · LangChain · ChromaDB · FAISS · scikit-learn',
+  },
+  {
+    id: 'android',
+    index: '03',
+    label: { id: 'Android Native', en: 'Native Android' },
+    title: { id: 'Android Native', en: 'Native Android' },
+    description: {
+      id: 'Mengembangkan aplikasi Android native dengan Kotlin dan Jetpack Compose, penyimpanan lokal Room, serta integrasi fitur cerdas berbasis Google ML Kit.',
+      en: 'Developing native Android apps with Kotlin and Jetpack Compose, local Room persistence, and on-device capabilities powered by Google ML Kit.',
+    },
+    note: {
+      id: 'Melengkapi kemampuan web sehingga produk bisa menjangkau perangkat mobile secara langsung.',
+      en: 'Complements web engineering so products can ship directly on Android devices.',
+    },
+    stackLine: 'Kotlin · Jetpack Compose · Room · Google ML Kit',
+  },
+  {
+    id: 'ui',
+    index: '04',
+    label: { id: 'UI & Responsif', en: 'UI & Responsive' },
+    title: { id: 'Antarmuka & Responsif', en: 'UI & Responsive Craft' },
+    description: {
+      id: 'Menjaga keterbacaan tipografi, kontras warna yang nyaman, navigasi keyboard, dan layout yang tetap proporsional dari layar 320px hingga desktop lebar.',
+      en: 'Prioritizing typography legibility, accessible contrast, keyboard navigation, and layouts that stay balanced from 320px phones to wide desktops.',
+    },
+    note: {
+      id: 'Diuji langsung lintas ukuran layar agar setiap interaksi terasa natural.',
+      en: 'Tested across viewports so every interaction stays natural and reliable.',
+    },
+    stackLine: 'Tailwind CSS · Vite · Framer Motion · Figma',
+  },
+  {
+    id: 'leadership',
+    index: '05',
+    label: { id: 'Organisasi', en: 'Leadership' },
+    title: { id: 'Organisasi & Kolaborasi', en: 'Leadership & Collaboration' },
+    description: {
+      id: 'Aktif sebagai Sekretaris Umum di PMII Rayon Sains dan Teknologi serta pernah menjabat di ISPPA dan Teaching Assistant di WA Tarbiatul Adab, terbiasa mengoordinasikan jadwal, dokumen, dan tim.',
+      en: 'Active as Secretary General at PMII Rayon Sains dan Teknologi, with prior roles at ISPPA and WA Tarbiatul Adab coordinating schedules, documentation, and teams.',
+    },
+    note: {
+      id: 'Membantu komunikasi yang jelas saat mengerjakan proyek bersama tim lintas peran.',
+      en: 'Supports clear communication when shipping projects with cross-functional teams.',
+    },
+    stackLine: 'Sulbiee Hijab · PMII Saintek · ISPPA · WA Tarbiatul Adab',
+  },
+];
+
 export const NAV_ITEMS = [
+  { id: 'focus', label: { id: 'Fokus', en: 'Focus' } },
   { id: 'projects', label: { id: 'Proyek', en: 'Projects' } },
-  { id: 'about', label: { id: 'Tentang', en: 'About' } },
-  { id: 'experience', label: { id: 'Pengalaman', en: 'Experience' } },
+  { id: 'experience', label: { id: 'Kredensial', en: 'Credentials' } },
   { id: 'contact', label: { id: 'Kontak', en: 'Contact' } },
 ] as const;

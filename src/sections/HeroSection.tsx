@@ -16,9 +16,9 @@ export function HeroSection({ locale }: HeroSectionProps) {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[min(100svh,820px)] w-full flex-col justify-between overflow-hidden bg-[#100F0E] text-[#F4F1EC]"
+      className="relative flex min-h-[min(100svh,840px)] w-full flex-col justify-between overflow-hidden bg-[#100F0E] text-[#F4F1EC]"
     >
-      {/* Sunlit window backdrop adapted cleanly without distracting particles */}
+      {/* Sunlit window backdrop adapted cleanly without distracting particles or grain */}
       <picture aria-hidden="true" className="pointer-events-none absolute inset-0 block h-full w-full">
         <source media="(max-width: 767px)" srcSet={heroBgMobile} />
         <img
@@ -28,47 +28,57 @@ export function HeroSection({ locale }: HeroSectionProps) {
           height={900}
           loading="eager"
           decoding="async"
-          className="h-full w-full object-cover object-right select-none"
+          className="h-full w-full object-cover object-center md:object-right select-none"
         />
       </picture>
 
-      {/* Directional readability scrim: stronger on small screens where text crosses the window frame */}
+      {/* Balanced radial + vertical vignette keeping the window light visible at the edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(16,15,14,0.94)_0%,rgba(16,15,14,0.84)_60%,rgba(16,15,14,0.58)_100%)] md:bg-[linear-gradient(95deg,rgba(16,15,14,0.92)_0%,rgba(16,15,14,0.72)_48%,rgba(16,15,14,0.28)_100%)]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 75% 70% at 50% 48%, rgba(16,15,14,0.68) 0%, rgba(16,15,14,0.52) 52%, rgba(16,15,14,0.86) 100%)',
+        }}
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(180deg, rgba(16,15,14,0.55) 0%, transparent 28%, transparent 72%, rgba(16,15,14,0.95) 100%)',
+            'linear-gradient(180deg, rgba(16,15,14,0.65) 0%, transparent 24%, transparent 72%, rgba(16,15,14,0.98) 100%)',
         }}
       />
 
       <div className="h-16 shrink-0" aria-hidden="true" />
 
-      {/* Left-aligned, plain-spoken editorial hero */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-16 sm:px-8">
+      {/* Centered monumental poster centerpiece (no dust particles, no neon border) */}
+      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-5 py-16 text-center sm:px-8">
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl"
+          className="flex flex-col items-center"
         >
-          <p className="text-sm font-medium text-[#C9A96E] sm:text-base">
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-[#B8B1A6] sm:text-sm">
+            {PROFILE.fullName}
+          </p>
+
+          <h1 className="mt-3 text-[clamp(3.6rem,13vw,9.25rem)] font-extrabold leading-[0.88] tracking-[-0.045em] text-[#F4F1EC]">
+            HAIKAL
+          </h1>
+
+          <p className="mt-5 text-sm font-medium text-[#C9A96E] sm:text-base">
             {PROFILE.role[locale]}
           </p>
 
-          <h1 className="mt-3 text-[clamp(2.4rem,6vw,4.35rem)] font-bold leading-[1.06] tracking-[-0.035em] text-[#F4F1EC]">
-            {PROFILE.fullName}
-          </h1>
-
-          <p className="mt-5 max-w-[54ch] text-pretty text-base leading-[1.68] text-[#B0AAA0] sm:text-lg">
-            {PROFILE.heroSummary[locale]}
+          <p className="mt-2.5 max-w-[46ch] text-pretty text-sm leading-relaxed text-[#B0AAA0] sm:text-[15px]">
+            {id
+              ? 'Mahasiswa Teknik Informatika UIN Sunan Gunung Djati Bandung. Membangun aplikasi web dan asisten AI berbasis RAG.'
+              : 'Informatics Engineering student at UIN Sunan Gunung Djati Bandung. Building web apps and RAG-based AI assistants.'}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
             <a
               href={PORTFOLIO_LINKS.cvPdf}
               download="CV_Muhammad_Haikal_Fadhil_Imani.pdf"
@@ -80,7 +90,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
             <button
               type="button"
               onClick={() => scrollToSection('projects')}
-              className="inline-flex min-h-[46px] items-center rounded-md px-2 text-sm font-medium text-[#F4F1EC] underline decoration-[rgba(244,241,236,0.3)] underline-offset-8 transition-colors hover:text-[#C9A96E] hover:decoration-[#C9A96E]"
+              className="inline-flex min-h-[46px] items-center px-1 text-sm font-medium text-[#F4F1EC] underline decoration-[rgba(244,241,236,0.35)] underline-offset-8 transition-colors hover:text-[#C9A96E] hover:decoration-[#C9A96E]"
             >
               {id ? 'Lihat proyek' : 'View projects'}
             </button>
@@ -88,34 +98,14 @@ export function HeroSection({ locale }: HeroSectionProps) {
         </motion.div>
       </div>
 
-      {/* Quiet bottom metadata strip */}
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-8 sm:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-[rgba(244,241,236,0.12)] pt-5 text-sm text-[#B0AAA0]">
+      {/* Quiet bottom metadata strip matching the 3-slot reference base */}
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-5 pb-7 sm:px-8">
+        <div className="flex flex-col items-center justify-between gap-2 border-t border-[rgba(244,241,236,0.12)] pt-5 text-xs text-[#B0AAA0] sm:flex-row sm:text-sm">
+          <p>{PROFILE.institution}</p>
+          <p className="hidden text-center text-[#9E978D] lg:block">
+            Next.js · React · FastAPI · Kotlin · Supabase
+          </p>
           <p>{PROFILE.location}</p>
-          <div className="flex flex-wrap items-center gap-6">
-            <a
-              href={PORTFOLIO_LINKS.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#F4F1EC]"
-            >
-              GitHub
-            </a>
-            <a
-              href={PORTFOLIO_LINKS.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#F4F1EC]"
-            >
-              LinkedIn
-            </a>
-            <a
-              href={`mailto:${PORTFOLIO_LINKS.email}`}
-              className="inline-flex min-h-[40px] items-center transition-colors hover:text-[#F4F1EC]"
-            >
-              Email
-            </a>
-          </div>
         </div>
       </div>
     </section>

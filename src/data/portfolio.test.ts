@@ -3,6 +3,7 @@ import {
   CERTIFICATIONS,
   EDUCATION_HISTORY,
   EXPERIENCE_LIST,
+  FOCUS_AREAS,
   NAV_ITEMS,
   PORTFOLIO_LINKS,
   PROFILE,
@@ -34,6 +35,7 @@ describe('portfolio data integrity', () => {
       'badalUmroh',
     ]);
     expect(EXPERIENCE_LIST).toHaveLength(4);
+    expect(FOCUS_AREAS).toHaveLength(5);
     expect(CERTIFICATIONS).toHaveLength(5);
     expect(EDUCATION_HISTORY).toHaveLength(2);
     expect(SKILL_CATEGORIES).toHaveLength(4);
@@ -66,6 +68,7 @@ describe('portfolio data integrity', () => {
   it('contains zero em dashes or lorem ipsum in user-facing copy', () => {
     const allStrings = collectStrings([
       PROFILE,
+      FOCUS_AREAS,
       EDUCATION_HISTORY,
       EXPERIENCE_LIST,
       CERTIFICATIONS,

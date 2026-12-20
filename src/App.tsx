@@ -83,8 +83,11 @@ export function App() {
 
           <main id="main-content">
             <HeroSection locale={locale} />
+            <AboutSection
+              locale={locale}
+              onOpenRecruiterMode={() => setRecruiterModalOpen(true)}
+            />
             <ProjectsSection locale={locale} onSelectProject={setActiveProject} />
-            <AboutSection locale={locale} />
             <ExperienceSection locale={locale} />
           </main>
 
