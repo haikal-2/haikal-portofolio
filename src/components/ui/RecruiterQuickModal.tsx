@@ -1,10 +1,10 @@
-﻿import { useRef } from 'react';
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Copy, Download, ExternalLink, Phone, Printer, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import {
   CERTIFICATIONS,
   EDUCATION_HISTORY,
-  ORGANIZATIONS,
+  EXPERIENCE_LIST,
   PORTFOLIO_LINKS,
   PROFILE,
   PROJECTS,
@@ -47,30 +47,31 @@ export function RecruiterQuickModal({
 
   if (!open) return null;
 
-  const sectionLabel =
-    'font-medium text-[10.5px] uppercase tracking-[0.2em] text-[#D4AF6E]';
+  const id = locale === 'id';
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="recruiter-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0907]/82 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#100F0E]/82 p-3 backdrop-blur-xs sm:p-6"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <motion.div
         ref={dialogRef}
-        initial={{ opacity: 0, y: 16, scale: 0.985 }}
+        initial={{ opacity: 0, y: 12, scale: 0.99 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-        className="print-light overscroll-contain relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto border border-[rgba(245,240,230,0.18)] bg-[#110E0B] text-[#F5F0E6] shadow-[0_28px_90px_rgba(0,0,0,0.65)]"
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        className="print-light overscroll-contain relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[rgba(244,241,236,0.12)] bg-[#171513] text-[#F4F1EC] shadow-2xl"
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[rgba(245,240,230,0.12)] bg-[#110E0B]/95 px-5 py-4 backdrop-blur-sm sm:px-7">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[rgba(244,241,236,0.08)] bg-[#171513]/95 px-5 py-4 backdrop-blur-xs sm:px-7">
           <div>
-            <p className={sectionLabel}>/ {locale === 'id' ? 'CV Ringkas' : 'Quick CV'}</p>
-            <h2 id="recruiter-modal-title" className="mt-1 text-xl font-bold tracking-[-0.02em]">
+            <p className="text-xs font-medium text-[#9E978D]">
+              {id ? 'Ringkasan CV' : 'CV Summary'}
+            </p>
+            <h2 id="recruiter-modal-title" className="mt-0.5 text-lg font-bold tracking-[-0.015em]">
               {PROFILE.fullName}
             </h2>
           </div>
@@ -78,94 +79,74 @@ export function RecruiterQuickModal({
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            aria-label={locale === 'id' ? 'Tutup CV ringkas' : 'Close quick CV'}
-            className="no-print inline-flex h-11 w-11 items-center justify-center border border-[rgba(245,240,230,0.18)] text-[#F5F0E6] transition-colors hover:border-[#D4AF6E] hover:text-[#D4AF6E]"
+            aria-label={id ? 'Tutup ringkasan CV' : 'Close CV summary'}
+            className="no-print inline-flex h-10 w-10 items-center justify-center rounded-md text-[#B0AAA0] transition-colors hover:bg-[#24201C] hover:text-[#F4F1EC]"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="space-y-6 p-5 sm:p-7">
-          <div className="grid gap-5 border-b border-[rgba(245,240,230,0.12)] pb-6 sm:grid-cols-2">
+        <div className="space-y-7 p-5 sm:p-7">
+          <div className="grid gap-5 border-b border-[rgba(244,241,236,0.1)] pb-6 sm:grid-cols-2">
             <div>
-              <p className={sectionLabel}>{locale === 'id' ? 'Kontak' : 'Contact'}</p>
-              <p className="mt-2 text-sm font-medium text-[#F5F0E6]">{PROFILE.tagline}</p>
-              <p className="mt-1 text-xs text-[#B6ADA0]">{PROFILE.location}</p>
-              <p className="mt-2 font-medium text-xs text-[#E5C890]">{PORTFOLIO_LINKS.email}</p>
-              <p className="mt-0.5 font-medium text-xs text-[#F5F0E6]">
-                {PORTFOLIO_LINKS.phoneDisplay}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#B6ADA0]">
-                {PROFILE.availability[locale]}
-              </p>
+              <p className="text-sm font-medium text-[#F4F1EC]">{PROFILE.role[locale]}</p>
+              <p className="mt-1 text-sm text-[#B0AAA0]">{PROFILE.location}</p>
+              <p className="mt-2 text-sm text-[#C9A96E]">{PORTFOLIO_LINKS.email}</p>
+              <p className="tabular-nums text-sm text-[#B0AAA0]">{PORTFOLIO_LINKS.phoneDisplay}</p>
             </div>
-            <div>
-              <p className={sectionLabel}>{locale === 'id' ? 'Pendidikan' : 'Education'}</p>
-              <div className="mt-2 space-y-3">
-                {EDUCATION_HISTORY.map((edu) => (
-                  <div key={edu.institution}>
-                    <p className="text-sm font-medium text-[#F5F0E6]">{edu.institution}</p>
-                    <p className="text-xs text-[#B6ADA0]">
-                      {edu.program[locale]} · {edu.period[locale]}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            <div className="space-y-2.5">
+              {EDUCATION_HISTORY.map((edu) => (
+                <div key={edu.institution}>
+                  <p className="text-sm font-semibold text-[#F4F1EC]">{edu.institution}</p>
+                  <p className="text-xs text-[#B0AAA0]">
+                    {edu.program[locale]} · {edu.period[locale]}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="no-print flex flex-wrap gap-2.5">
+          <div className="no-print flex flex-wrap items-center gap-4 text-sm font-medium">
             <a
               href={PORTFOLIO_LINKS.cvPdf}
               download="CV_Muhammad_Haikal_Fadhil_Imani.pdf"
-              className="btn-ghost-editorial inline-flex min-h-[44px] items-center gap-2 border-[#D4AF6E]/65 px-4 py-2 font-medium text-[11px] uppercase tracking-[0.16em]"
+              className="inline-flex min-h-[44px] items-center rounded-md bg-[#F4F1EC] px-5 text-[#100F0E] transition-colors hover:bg-[#C9A96E]"
             >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>{locale === 'id' ? 'Unduh CV (PDF)' : 'Download CV (PDF)'}</span>
+              {id ? 'Unduh PDF' : 'Download PDF'}
             </a>
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex min-h-[44px] items-center gap-2 border border-[rgba(245,240,230,0.18)] px-4 py-2 font-medium text-[11px] uppercase tracking-[0.16em] text-[#F5F0E6] transition-colors hover:border-[#D4AF6E] hover:text-[#E5C890]"
+              className="min-h-[44px] text-[#F4F1EC] underline decoration-[rgba(244,241,236,0.3)] underline-offset-4 hover:text-[#C9A96E]"
             >
-              <Printer className="h-4 w-4" aria-hidden="true" />
-              <span>{locale === 'id' ? 'Cetak Ringkasan' : 'Print Summary'}</span>
+              {id ? 'Cetak' : 'Print'}
             </button>
             <button
               type="button"
               onClick={onCopyEmail}
-              className="inline-flex min-h-[44px] items-center gap-2 border border-[rgba(245,240,230,0.18)] px-4 py-2 font-medium text-[11px] uppercase tracking-[0.16em] text-[#F5F0E6] transition-colors hover:border-[#D4AF6E] hover:text-[#E5C890]"
+              className="min-h-[44px] text-[#B0AAA0] hover:text-[#F4F1EC]"
             >
-              <Copy className="h-4 w-4" aria-hidden="true" />
-              <span>{locale === 'id' ? 'Salin Email' : 'Copy Email'}</span>
+              {id ? 'Salin email' : 'Copy email'}
             </button>
           </div>
 
           <div>
-            <h3 className={sectionLabel}>
-              / {locale === 'id' ? '5 Proyek Pilihan' : '5 Selected Projects'}
+            <h3 className="text-sm font-semibold text-[#F4F1EC]">
+              {id ? 'Proyek' : 'Projects'}
             </h3>
-            <div className="mt-3 divide-y divide-[rgba(245,240,230,0.1)] border border-[rgba(245,240,230,0.12)] bg-[#181410]">
+            <div className="mt-3 divide-y divide-[rgba(244,241,236,0.08)] border-y border-[rgba(244,241,236,0.08)]">
               {PROJECTS.map((project) => (
                 <div
                   key={project.id}
-                  className="flex flex-col gap-3 p-4 sm:flex-row sm:items-start sm:justify-between"
+                  className="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-6"
                 >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium text-xs text-[#D4AF6E]">{project.index}</span>
-                      <span className="text-base font-bold tracking-[-0.01em] text-[#F5F0E6]">
-                        {project.name}
-                      </span>
-                      <span className="font-medium text-[10.5px] text-[#B6ADA0]">
-                        {project.role}
-                      </span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-[#B6ADA0]">
-                      {project.summary[locale]}
+                  <div>
+                    <p className="text-sm font-semibold text-[#F4F1EC]">
+                      {project.name}{' '}
+                      <span className="font-normal text-[#9E978D]">· {project.role}</span>
                     </p>
-                    <p className="font-medium text-[10.5px] text-[#E5C890]">
-                      {project.stack.join(' · ')}
+                    <p className="mt-1 text-xs leading-relaxed text-[#B0AAA0]">
+                      {project.stack.join(', ')}
                     </p>
                   </div>
                   <button
@@ -175,9 +156,9 @@ export function RecruiterQuickModal({
                       onClose();
                       onSelectProject(project.id);
                     }}
-                    className="no-print inline-flex min-h-[42px] shrink-0 items-center justify-center border border-[rgba(245,240,230,0.2)] px-3.5 font-medium text-[10.5px] uppercase tracking-[0.14em] text-[#F5F0E6] transition-colors hover:border-[#D4AF6E] hover:text-[#D4AF6E]"
+                    className="no-print min-h-[36px] shrink-0 self-start text-xs font-medium text-[#C9A96E] underline underline-offset-4 hover:text-[#F4F1EC]"
                   >
-                    {locale === 'id' ? 'Detail' : 'Detail'}
+                    {id ? 'Detail' : 'Details'}
                   </button>
                 </div>
               ))}
@@ -185,85 +166,51 @@ export function RecruiterQuickModal({
           </div>
 
           <div>
-            <h3 className={sectionLabel}>
-              / {locale === 'id' ? 'Keahlian Teknis' : 'Technical Skills'}
+            <h3 className="text-sm font-semibold text-[#F4F1EC]">
+              {id ? 'Pengalaman' : 'Experience'}
             </h3>
-            <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-              {SKILL_CATEGORIES.map((group) => (
-                <div
-                  key={group.title.en}
-                  className="border border-[rgba(245,240,230,0.12)] bg-[#181410] p-3.5"
-                >
-                  <p className="font-medium text-[10.5px] uppercase tracking-[0.16em] text-[#D4AF6E]">
-                    {group.title[locale]}
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#B6ADA0]">
-                    {group.skills.join(', ')}
-                  </p>
+            <div className="mt-3 divide-y divide-[rgba(244,241,236,0.08)] border-y border-[rgba(244,241,236,0.08)]">
+              {EXPERIENCE_LIST.map((item) => (
+                <div key={`${item.organization}-${item.period}`} className="py-3">
+                  <div className="flex flex-wrap justify-between gap-2 text-sm">
+                    <span className="font-medium text-[#F4F1EC]">{item.role[locale]}</span>
+                    <span className="tabular-nums text-xs text-[#9E978D]">{item.period}</span>
+                  </div>
+                  <p className="text-xs text-[#B0AAA0]">{item.organization}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="border border-[rgba(245,240,230,0.12)] bg-[#181410] p-4">
-              <h3 className="font-medium text-[10.5px] uppercase tracking-[0.16em] text-[#D4AF6E]">
-                {locale === 'id' ? 'Sertifikasi & Pelatihan' : 'Certifications & Training'}
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-semibold text-[#F4F1EC]">
+                {id ? 'Keahlian' : 'Skills'}
               </h3>
-              <ul className="mt-2.5 space-y-2 text-xs text-[#B6ADA0]">
+              <dl className="mt-3 space-y-2.5 text-xs">
+                {SKILL_CATEGORIES.map((group) => (
+                  <div key={group.title.en}>
+                    <dt className="font-semibold text-[#C9A96E]">{group.title[locale]}</dt>
+                    <dd className="mt-0.5 leading-relaxed text-[#B0AAA0]">
+                      {group.skills.join(', ')}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold text-[#F4F1EC]">
+                {id ? 'Sertifikasi' : 'Certifications'}
+              </h3>
+              <ul className="mt-3 space-y-2 text-xs text-[#B0AAA0]">
                 {CERTIFICATIONS.map((cert) => (
                   <li key={cert.issuer}>
-                    <span className="font-medium text-[#F5F0E6]">{cert.issuer}: </span>
-                    {cert.items.join('; ')}
+                    <span className="font-semibold text-[#F4F1EC]">{cert.issuer}: </span>
+                    {cert.items.join(', ')}
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="border border-[rgba(245,240,230,0.12)] bg-[#181410] p-4">
-              <h3 className="font-medium text-[10.5px] uppercase tracking-[0.16em] text-[#D4AF6E]">
-                {locale === 'id' ? 'Organisasi' : 'Organizations'}
-              </h3>
-              <ul className="mt-2.5 space-y-2 text-xs text-[#B6ADA0]">
-                {ORGANIZATIONS.map((org) => (
-                  <li key={org.organization}>
-                    <span className="font-medium text-[#F5F0E6]">
-                      {org.role[locale]} ({org.period})
-                    </span>
-                    <span className="block text-[#B6ADA0]">{org.organization}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="no-print flex flex-wrap items-center gap-4 border-t border-[rgba(245,240,230,0.12)] pt-4 text-xs">
-            <a
-              href={PORTFOLIO_LINKS.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 font-medium uppercase tracking-[0.14em] text-[#B6ADA0] hover:text-[#D4AF6E]"
-            >
-              <span>GitHub</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-            <a
-              href={PORTFOLIO_LINKS.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 font-medium uppercase tracking-[0.14em] text-[#B6ADA0] hover:text-[#D4AF6E]"
-            >
-              <span>LinkedIn</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-            <a
-              href={PORTFOLIO_LINKS.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 font-medium uppercase tracking-[0.14em] text-[#B6ADA0] hover:text-[#D4AF6E]"
-            >
-              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>WhatsApp</span>
-            </a>
           </div>
         </div>
       </motion.div>
