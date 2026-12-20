@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B0907" />
+  <radialGradient id="sunGlow" cx="88%" cy="34%" r="62%">
+    <stop offset="0%" stop-color="#6B4D27" stop-opacity="0.48" />
+    <stop offset="55%" stop-color="#211A14" stop-opacity="0.22" />
+    <stop offset="100%" stop-color="#0B0907" stop-opacity="0" />
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#sunGlow)" />
+  <rect x="42" y="42" width="1116" height="546" stroke="#F5F0E6" stroke-opacity="0.16" stroke-width="1" />
+  <line x1="42" y1="520" x2="1158" y2="520" stroke="#D4AF6E" stroke-opacity="0.46" stroke-width="1" />
+  <g transform="translate(82 82) scale(0.56)">
+    <path d="M18 10 H22 C31.8 10 37.8 18.8 37.8 29.8 V52 C28 56 21.7 63.8 18 72 Z" fill="#F5F0E6" />
+    <path d="M18 110 H22.5 C32 109.6 37.8 100.8 37.8 89.2 C37.8 74.1 42.6 68.4 60 68.4 C88.8 68.4 102.8 53.4 102 21.4 V10 H97.5 C88 10.4 82.2 19.2 82.2 30.8 C82.2 45.9 77.4 51.6 60 51.6 C31.2 51.6 17.2 66.6 18 98.6 Z" fill="#F5F0E6" />
+    <path d="M102 110 H98 C88.2 110 82.2 101.2 82.2 90.2 V68 C92 64 98.3 56.2 102 48 Z" fill="#F5F0E6" />
+  </g>
+  <text x="166" y="122" fill="#E5C890" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="600" font-size="16" letter-spacing="3.5">MUHAMMAD HAIKAL FADHIL IMANI</text>
+  <text x="86" y="330" fill="#F5F0E6" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="800" font-size="148" letter-spacing="-5">HAIKAL</text>
+  <text x="92" y="392" fill="#F5F0E6" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="400" font-size="30" opacity="0.92">Full-Stack Web  ·  Android  ·  Applied AI</text>
+  <text x="92" y="446" fill="#B6ADA0" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="500" font-size="18">Next.js  ·  React / TypeScript  ·  FastAPI Hybrid RAG  ·  Supabase / PostgreSQL</text>
+  <text x="92" y="562" fill="#B6ADA0" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="600" font-size="15" letter-spacing="2">UIN SGD BANDUNG</text>
+  <text x="1110" y="562" text-anchor="end" fill="#E5C890" font-family="Plus Jakarta Sans, Segoe UI, Arial, sans-serif" font-weight="600" font-size="15" letter-spacing="2">5 LIVE PROJECTS  ·  2026</text>
+</svg>

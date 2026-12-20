@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0B0907;
+  --bg-chamber: #110E0B;
+  --bg-slate: #181410;
+  --bg-elevated: #211B16;
+  --ink-bone: #F5F0E6;
+  --ink-muted: #B6ADA0;
+  --ink-dim: #857B6E;
+  --accent-champagne: #D4AF6E;
+  --accent-champagne-soft: #E5C890;
+  --hairline: rgba(245, 240, 230, 0.14);
+  --hairline-strong: rgba(245, 240, 230, 0.28);
+  --hairline-champagne: rgba(212, 175, 110, 0.45);
+  --danger: #E58A82;
+}
+
+@theme {
+  --color-obsidian: #0B0907;
+  --color-chamber: #110E0B;
+  --color-slate-deep: #181410;
+  --color-bone: #F5F0E6;
+  --color-muted: #B6ADA0;
+  --color-dim: #857B6E;
+  --color-champagne: #D4AF6E;
+  --color-champagne-soft: #E5C890;
+
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-heading: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-bone);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(212, 175, 110, 0.18);
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior-x: none;
+    }
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-bone);
+    overflow-x: clip;
+    min-height: 100dvh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  button,
+  a,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-champagne);
+    outline-offset: 3px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle fixed SVG film grain texture (zero layout impact, zero scroll jank) */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Hairline editorial ghost button with smooth warm-gold fill sweep */
+.btn-ghost-editorial {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  color: var(--ink-bone);
+  background: rgba(11, 9, 7, 0.35);
+  backdrop-filter: blur(4px);
+  isolation: isolate;
+  transition: border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-ghost-editorial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent-champagne);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-ghost-editorial:hover,
+.btn-ghost-editorial:focus-visible {
+  border-color: var(--accent-champagne);
+  color: var(--bg-obsidian);
+}
+
+.btn-ghost-editorial:hover::before,
+.btn-ghost-editorial:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* Subtle diagonal card sheen for poster showcase */
+.poster-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.poster-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(245, 240, 230, 0.04) 48%,
+    rgba(212, 175, 110, 0.07) 52%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.poster-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* Seamless portrait bottom fade into dark floor */
+.portrait-vignette-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 66%,
+    rgba(0, 0, 0, 0.52) 85%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 66%,
+    rgba(0, 0, 0, 0.52) 85%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Hide horizontal scrollbar on custom carousel while preserving wheel/swipe */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Infinite background marquee strip (reel-inspired layered hero/pillar depth) */
+@keyframes marqueeSlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.bg-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 38s linear infinite;
+  will-change: transform;
+}
+
+/* 3D perspective stage & glossy mirror floor reflection for Spotlight Works card */
+.spotlight-perspective {
+  perspective: 1400px;
+}
+
+.floor-reflection {
+  transform: scaleY(-1);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.08) 42%,
+    rgba(0, 0, 0, 0) 80%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.08) 42%,
+    rgba(0, 0, 0, 0) 80%
+  );
+  filter: blur(1.2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-marquee-track {
+    animation: none;
+  }
+  .film-grain-overlay {
+    opacity: 0.02;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111216 !important;
+  }
+  .film-grain-overlay,
+  .no-print {
+    display: none !important;
+  }
+  .print-light {
+    background: #ffffff !important;
+    color: #111216 !important;
+    border-color: #d4d4d8 !important;
+    box-shadow: none !important;
+  }
+  .print-light * {
+    color: #111216 !important;
+    background: transparent !important;
+    border-color: #d4d4d8 !important;
+  }
+}
