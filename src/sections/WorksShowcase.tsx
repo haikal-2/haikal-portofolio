@@ -8,7 +8,7 @@ import {
   type ProjectFilterGroup,
   type ProjectItem,
 } from '../data/portfolio';
-import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useReducedMotion, useMediaQuery } from '../hooks/useReducedMotion';
 
 interface WorksShowcaseProps {
   locale: Locale;
@@ -27,6 +27,7 @@ export function WorksShowcase({ locale, onSelectProject }: WorksShowcaseProps) {
   const [spotlightIndex, setSpotlightIndex] = useState(0);
   const [activeFilter, setActiveFilter] = useState<ProjectFilterGroup>('all');
   const reducedMotion = useReducedMotion();
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
   const id = locale === 'id';
 
   const spotlight = PROJECTS[spotlightIndex] ?? PROJECTS[0];
@@ -72,7 +73,7 @@ export function WorksShowcase({ locale, onSelectProject }: WorksShowcaseProps) {
         <div className="mt-12 border border-[rgba(245,240,230,0.12)] bg-[#110E0B]/90 p-5 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy Cross-Dissolve with subtle vertical blur */}
-            <div className="lg:col-span-5">
+            <div className="order-2 lg:order-1 lg:col-span-5">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`spot-copy-${spotlight.id}`}
@@ -129,23 +130,31 @@ export function WorksShowcase({ locale, onSelectProject }: WorksShowcaseProps) {
             </div>
 
             {/* Right Floating 3D Perspective Preview Card + Glossy Floor Reflection */}
-            <div className="spotlight-perspective pb-12 lg:col-span-7 lg:pb-16">
+            <div className="spotlight-perspective order-1 pb-8 sm:pb-10 lg:order-2 lg:col-span-7 lg:pb-16">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`spot-img-${spotlight.id}`}
                   initial={
                     reducedMotion
                       ? false
-                      : { opacity: 0, x: 24, rotateY: -9, scale: 0.96 }
+                      : isDesktop
+                        ? { opacity: 0, x: 24, rotateY: -9, scale: 0.96 }
+                        : { opacity: 0, y: 12, scale: 0.98 }
                   }
-                  animate={{ opacity: 1, x: 0, rotateY: -5, scale: 1 }}
+                  animate={
+                    isDesktop
+                      ? { opacity: 1, x: 0, rotateY: -5, scale: 1 }
+                      : { opacity: 1, y: 0, rotateY: 0, scale: 1 }
+                  }
                   exit={
                     reducedMotion
                       ? undefined
-                      : { opacity: 0, x: -24, rotateY: 5, scale: 0.97 }
+                      : isDesktop
+                        ? { opacity: 0, x: -24, rotateY: 5, scale: 0.97 }
+                        : { opacity: 0, y: -10, scale: 0.98 }
                   }
-                  transition={{ duration: 0.48, ease: EASE }}
-                  style={{ transformStyle: 'preserve-3d' }}
+                  transition={{ duration: 0.44, ease: EASE }}
+                  style={{ transformStyle: isDesktop ? 'preserve-3d' : 'flat' }}
                   className="relative mx-auto max-w-[660px]"
                 >
                   <button
@@ -171,7 +180,7 @@ export function WorksShowcase({ locale, onSelectProject }: WorksShowcaseProps) {
                   {spotlight.image && (
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 top-full h-24 overflow-hidden opacity-75"
+                      className="pointer-events-none absolute inset-x-0 top-full h-12 overflow-hidden opacity-70 sm:h-16 lg:h-24"
                     >
                       <img
                         src={spotlight.image.src}

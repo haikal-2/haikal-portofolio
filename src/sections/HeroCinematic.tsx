@@ -70,7 +70,7 @@ export function HeroCinematic({ locale }: HeroCinematicProps) {
       id="hero"
       ref={heroRef}
       aria-label={id ? 'Profil utama' : 'Hero introduction'}
-      className="relative flex h-[100svh] min-h-[600px] w-full flex-col justify-between overflow-hidden bg-[#0B0907] text-[#F5F0E6]"
+      className="relative flex h-[100svh] min-h-[540px] w-full flex-col justify-between overflow-hidden bg-[#0B0907] text-[#F5F0E6]"
     >
       {/* Layer 1: Warm Sunlit Architectural Window Background with Scroll Parallax */}
       <div
@@ -143,7 +143,7 @@ export function HeroCinematic({ locale }: HeroCinematicProps) {
         </motion.p>
 
         {/* Monumental Modern Geometric Title (Plus Jakarta Sans ExtraBold) */}
-        <h1 className="mt-3 sm:mt-4" translate="no">
+        <h1 className="mt-2.5 sm:mt-4" translate="no">
           <motion.span
             initial={
               reducedMotion
@@ -152,7 +152,7 @@ export function HeroCinematic({ locale }: HeroCinematicProps) {
             }
             animate={{ clipPath: 'inset(0% 0% 0% 0%)', y: 0, opacity: 1 }}
             transition={{ duration: 0.82, delay: 0.16, ease: EASE }}
-            className="block text-[clamp(3.8rem,12.8vw,9.6rem)] font-extrabold leading-[0.9] tracking-[-0.045em] uppercase text-[#F5F0E6] [text-shadow:0_10px_42px_rgba(0,0,0,0.45)]"
+            className="block text-[clamp(3.3rem,13.5vw,9.6rem)] font-extrabold leading-[0.9] tracking-[-0.045em] uppercase text-[#F5F0E6] [text-shadow:0_10px_42px_rgba(0,0,0,0.45)]"
           >
             {PROFILE.brandName}
           </motion.span>
@@ -163,7 +163,7 @@ export function HeroCinematic({ locale }: HeroCinematicProps) {
           initial={reducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.62, delay: 0.32, ease: EASE }}
-          className="mt-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#F5F0E6]/92 sm:mt-4 sm:text-[14px] sm:tracking-[0.32em]"
+          className="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F5F0E6]/92 sm:mt-4 sm:text-[14px] sm:tracking-[0.32em]"
         >
           {PROFILE.fullName}
         </motion.p>
@@ -173,14 +173,14 @@ export function HeroCinematic({ locale }: HeroCinematicProps) {
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ duration: 0.58, delay: 0.42, ease: EASE }}
           aria-hidden="true"
-          className="my-5 h-px w-20 bg-[#D4AF6E]/70 sm:my-6"
+          className="my-3.5 h-px w-20 bg-[#D4AF6E]/70 sm:my-6"
         />
 
         <motion.p
           initial={reducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.58, delay: 0.48, ease: EASE }}
-          className="max-w-[56ch] text-pretty text-[14px] font-normal leading-[1.65] text-[#F5F0E6]/82 sm:text-[16px]"
+          className="max-w-[56ch] text-pretty text-[13px] font-normal leading-[1.58] text-[#F5F0E6]/82 sm:text-[16px] sm:leading-[1.65]"
         >
           {heroItems.descriptor}
         </motion.p>
@@ -190,32 +190,32 @@ export function HeroCinematic({ locale }: HeroCinematicProps) {
           initial={reducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.58, delay: 0.58, ease: EASE }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-9 sm:gap-4"
+          className="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-9 sm:gap-4"
         >
           <a
             href={PORTFOLIO_LINKS.cvPdf}
             download="CV_Muhammad_Haikal_Fadhil_Imani.pdf"
-            className="btn-ghost-editorial inline-flex min-h-[48px] items-center gap-2.5 border-[#D4AF6E]/75 px-7 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F5F0E6]"
+            className="btn-ghost-editorial inline-flex min-h-[44px] items-center gap-2 border-[#D4AF6E]/75 px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F5F0E6] sm:min-h-[48px] sm:gap-2.5 sm:px-7 sm:py-2.5 sm:text-xs sm:tracking-[0.16em]"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             <span>{heroItems.cvCta}</span>
           </a>
 
           <button
             type="button"
             onClick={() => scrollToSection('works')}
-            className="inline-flex min-h-[48px] items-center gap-2 border border-[rgba(245,240,230,0.28)] bg-[#0B0907]/45 px-7 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#F5F0E6]/90 backdrop-blur-xs transition-colors duration-200 hover:border-[#F5F0E6]/65 hover:text-[#F5F0E6]"
+            className="inline-flex min-h-[44px] items-center gap-2 border border-[rgba(245,240,230,0.28)] bg-[#0B0907]/45 px-5 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F5F0E6]/90 backdrop-blur-xs transition-colors duration-200 hover:border-[#F5F0E6]/65 hover:text-[#F5F0E6] sm:min-h-[48px] sm:px-7 sm:py-2.5 sm:text-xs sm:tracking-[0.16em]"
           >
             <span>{heroItems.worksCta}</span>
-            <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowDownRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
           </button>
         </motion.div>
       </div>
 
       {/* Bottom Atmospheric Metadata Bar */}
       <div className="relative z-10 border-t border-[rgba(245,240,230,0.14)] bg-[#0B0907]/60 backdrop-blur-xs">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-4 py-3.5 text-center sm:flex-row sm:px-6 sm:text-left lg:px-10">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#B6ADA0]">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-1.5 px-4 py-2.5 text-center sm:flex-row sm:gap-2 sm:px-6 sm:py-3.5 sm:text-left lg:px-10">
+          <p className="text-[10px] font-medium uppercase tracking-[0.15em] text-[#B6ADA0] sm:text-[11px] sm:tracking-[0.16em]">
             {PROFILE.institutionShort}
           </p>
 
@@ -226,7 +226,7 @@ export function HeroCinematic({ locale }: HeroCinematicProps) {
             {heroItems.stackStrip}
           </p>
 
-          <p className="inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#E5C890] sm:text-[11px]">
+          <p className="inline-flex items-center justify-center gap-1.5 text-[9.5px] font-semibold uppercase leading-snug tracking-[0.1em] text-[#E5C890] sm:gap-2 sm:text-[11px] sm:tracking-[0.14em]">
             <span
               aria-hidden="true"
               className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF6E]"

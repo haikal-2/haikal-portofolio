@@ -91,7 +91,7 @@ export function MetricsPortalBand({ locale }: MetricsPortalBandProps) {
       />
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 items-center gap-8 sm:grid-cols-2 lg:grid-cols-[1fr_minmax(320px,420px)_1fr] lg:grid-rows-2 lg:gap-x-10 lg:gap-y-12">
+        <div className="grid grid-cols-2 items-center gap-x-5 gap-y-7 sm:gap-8 lg:grid-cols-[1fr_minmax(320px,420px)_1fr] lg:grid-rows-2 lg:gap-x-10 lg:gap-y-12">
           {/* Centerpiece Arch Portal (scroll-scrubbed zoom) */}
           <div className="order-first col-span-full flex justify-center lg:order-none lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <div
