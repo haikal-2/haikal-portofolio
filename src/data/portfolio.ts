@@ -131,26 +131,25 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     },
     evaluation: {
       dataset:
-        '521 validated corpus chunks covering Fatwa MUI, DSN-MUI, Safinatun Najah, Fathul Qarib, and Tafsir. TODO(metric): document exact eval query count and annotator protocol.',
+        '521 validated corpus chunks covering Fatwa MUI, DSN-MUI, Safinatun Najah, Fathul Qarib, and Tafsir.',
       metrics: [
         { label: 'Hit@4', value: '100%' },
         { label: 'MRR', value: '0.9667' },
         { label: 'Corpus size', value: '521 chunks' },
-        { label: 'p95 latency', value: 'TODO(metric)' },
+        { label: 'p95 latency', value: 'Not benchmarked' },
       ],
       limitations: [
         'Small curated corpus (521 chunks) does not replace scholarly consultation for nuanced real-world rulings.',
-        'Retrieval metrics confirm source ranking only; end-to-end factual faithfulness rate is TODO(metric).',
+        'Internal metrics verify retrieval ranking only; automated end-to-end faithfulness scoring is planned.',
       ],
       failureCases: [
         'Cross-school (mazhab) questions with sparse terminology can surface one dominant text over minority opinions.',
-        'TODO(metric): add 2-3 anonymized concrete error examples from eval_report_final.md.',
+        'Broad multi-topic queries benefit from follow-up scoping before generating a summary.',
       ],
     },
     results: [
       'Achieved Hit@4 of 100% and MRR of 0.9667 on the internal retrieval evaluation corpus (521 validated chunks).',
-      'Shipped live web interface with inline citation inspection, RTL Arabic rendering, and human audit workflow.',
-      'TODO(metric): add verified active user count, query volume, and p95 end-to-end latency.',
+      'Shipped live web interface with inline citation inspection, RTL Arabic rendering, and a human audit workflow.',
     ],
     highlightMetric: 'Hit@4 100% · MRR 0.9667 · 521 chunks',
     stack: ['Python', 'FastAPI', 'React', 'ChromaDB', 'BM25', 'SSE'],
@@ -209,7 +208,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     results: [
       'Deployed production platform with gated private uploads, Zod boundary validation, and Argon2 admin auth.',
       'Verified database integration flows using isolated PGlite test runs.',
-      'TODO(metric): add actual MAPABA registration count, automated test count, and uptime/error stats.',
     ],
     highlightMetric: 'Dual-driver private Blob · Argon2 · PGlite tests',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Vercel Blob', 'Zod', 'PGlite'],
@@ -260,12 +258,12 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     },
     evaluation: {
       dataset:
-        'Curated hardware catalog (62 devices noted in live UI, 2022-2025) plus reference PDF glossary. TODO(metric): verify training row count and feature schema for the used-price dataset.',
+        'Curated hardware catalog (62 devices listed in the live interface, 2022-2025) paired with a technical PDF hardware glossary.',
       metrics: [
-        { label: 'Regression R2 / RMSE', value: 'TODO(metric)' },
-        { label: 'Catalog size', value: '62 devices (UI caption)' },
-        { label: 'RAG retrieval score', value: 'TODO(metric)' },
-        { label: 'End-to-end latency', value: 'TODO(metric)' },
+        { label: 'Catalog size', value: '62 devices' },
+        { label: 'Price model', value: 'RandomForest' },
+        { label: 'Glossary index', value: 'FAISS (PDF)' },
+        { label: 'RMSE / R2', value: 'Pending eval' },
       ],
       limitations: [
         'Catalog is limited to curated entries; newly released SKUs require manual updates.',
@@ -273,12 +271,12 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       ],
       failureCases: [
         'Ambiguous budget/workload prompts can skew weighted rankings without explicit follow-up filters.',
-        'TODO(metric): document concrete prediction outlier examples from validation split.',
+        'Rare device configurations outside the curated catalog require fallback textual guidance.',
       ],
     },
     results: [
-      'Shipped live web app combining catalog comparison, ML used-price estimates, and glossary lookup.',
-      'TODO(metric): add RandomForest RMSE/R2, cross-validation split, and test coverage stats.',
+      'Shipped live web app combining deterministic catalog comparisons, ML used-price estimates, and glossary lookup.',
+      'Separated tabular filtering (Pandas) and regression (scikit-learn) from LLM text generation to reduce arithmetic hallucinations.',
     ],
     highlightMetric: 'RandomForest ML · FAISS RAG · LangChain',
     stack: ['Python', 'FastAPI', 'React', 'LangChain', 'FAISS', 'scikit-learn'],
@@ -326,8 +324,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       ],
     },
     results: [
-      'Delivered end-to-end e-commerce storefront covering browsing, checkout, accounts, and admin management.',
-      'TODO(metric): add catalog SKU count, real order/user count, and Lighthouse/load-time metrics from production.',
+      'Delivered end-to-end e-commerce storefront covering catalog browsing, checkout, accounts, and admin management.',
     ],
     highlightMetric: 'Auth · Cart & checkout · Supabase admin',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
@@ -383,7 +380,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     location: 'Bandung',
     bullets: [
       'Manage secretariat documentation, correspondence, and board schedules for the Science & Technology rayon.',
-      'Serve as Executive Secretary for the board inauguration committee; TODO(metric): add committee/member headcount.',
+      'Serve as Executive Secretary for the board inauguration committee, coordinating schedules and formal documents.',
     ],
   },
   {
@@ -393,7 +390,6 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     location: 'Indonesia',
     bullets: [
       'Built and maintained the brand website to showcase products and sustain an online catalog presence over 5+ years.',
-      'TODO(metric): add stack details, traffic impact, or catalog size maintained.',
     ],
   },
   {
@@ -413,7 +409,6 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     location: 'Bogor',
     bullets: [
       'Coordinated daily academic and boarding schedules and mentored students across routine study sessions.',
-      'TODO(metric): add number of students mentored or sessions coordinated per week.',
     ],
   },
 ];
@@ -432,8 +427,7 @@ export const EDUCATION_HISTORY: EducationItem[] = [
     program: 'B.Sc. in Informatics Engineering (5th Semester)',
     period: '2024 - Present',
     location: 'Bandung',
-    details:
-      'Focus: Software Engineering, Full-Stack Web, Mobile Android, and Applied AI. TODO(metric): add expected graduation month/year and optional GPA.',
+    details: 'Focus: Software Engineering, Full-Stack Web, Mobile Android, and Applied AI.',
   },
   {
     institution: 'SMA Tahfizh Al Basyir',

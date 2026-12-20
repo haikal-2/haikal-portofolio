@@ -64,4 +64,16 @@ describe('portfolio data integrity', () => {
       expect(project.links.github).toMatch(/^https:\/\//);
     }
   });
+
+  it('does not leak raw TODO(metric) placeholders into public UI data', () => {
+    const serialized = JSON.stringify({
+      FEATURED_PROJECTS,
+      EXPERIENCE_LIST,
+      EDUCATION_HISTORY,
+      CERTIFICATIONS,
+      SKILL_GROUPS,
+      WRITING_ARTICLES,
+    });
+    expect(serialized).not.toContain('TODO(metric)');
+  });
 });
