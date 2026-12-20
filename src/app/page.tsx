@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import heroBgDesktop from '@/assets/hero_window_bg.webp';
+import heroBgLight from '@/assets/hero_window_bg_light.webp';
 import { FocusStage } from '@/components/FocusStage';
 import {
   CERTIFICATIONS,
@@ -23,6 +24,33 @@ export default function HomePage() {
         id="hero"
         className="relative flex min-h-[min(100svh,840px)] flex-col justify-between overflow-hidden bg-bg text-ink"
       >
+        {/* Light mode sunlit window backdrop (mirrors dark mode window on the right) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 block dark:hidden">
+          <Image
+            src={heroBgLight}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-90 select-none md:object-right"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 68% 66% at 50% 48%, rgba(250,248,244,0.72) 0%, rgba(250,248,244,0.42) 56%, rgba(250,248,244,0.22) 100%)',
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(250,248,244,0.72) 0%, transparent 22%, transparent 74%, #faf8f4 100%)',
+            }}
+          />
+        </div>
+
+        {/* Dark mode sunlit window backdrop */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden dark:block">
           <Image
             src={heroBgDesktop}

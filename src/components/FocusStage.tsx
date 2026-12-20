@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Code2, Cpu, LayoutTemplate, Smartphone, Users } from 'lucide-react';
 import portraitSmall from '@/assets/haikal_editorial_color-440.webp';
 import stageBg from '@/assets/hero_window_bg.webp';
+import stageBgLight from '@/assets/hero_window_bg_light.webp';
 import { FOCUS_AREAS, PROFILE, type FocusArea } from '@/data/portfolio';
 
 const ICONS: Record<FocusArea['id'], typeof Code2> = {
@@ -36,7 +37,32 @@ export function FocusStage() {
       aria-labelledby="profile-heading"
       className="relative overflow-hidden border-t border-line bg-bg py-20 sm:py-24 lg:py-28"
     >
-      {/* Subtle architectural window texture on dark mode only; clean paper in light mode */}
+      {/* Subtle architectural window texture on light mode */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 block dark:hidden">
+        <Image
+          src={stageBgLight}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-right opacity-[0.42] select-none"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, #faf8f4 0%, rgba(250,248,244,0.88) 40%, rgba(250,248,244,0.48) 76%, rgba(250,248,244,0.8) 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, #faf8f4 0%, transparent 20%, transparent 72%, #faf8f4 100%)',
+          }}
+        />
+      </div>
+
+      {/* Subtle architectural window texture on dark mode */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden dark:block">
         <Image
           src={stageBg}
