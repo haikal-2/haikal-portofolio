@@ -42,6 +42,17 @@ test('navigates to AI case study page and passes axe', async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
+test('renders ByUs Figma UI/UX showcase and passes axe', async ({ page }) => {
+  await page.goto('/design/byus');
+  await expect(page.getByRole('heading', { level: 1, name: 'ByUs' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'All 9 Screens' })).toBeVisible();
+
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+
 test('validates empty contact form submission', async ({ page }) => {
   await page.goto('/#contact');
   await page.locator('#contact button[type="submit"]').click();

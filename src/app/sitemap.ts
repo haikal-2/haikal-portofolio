@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { FEATURED_PROJECTS, SITE_URL } from '@/data/portfolio';
+import { DESIGN_PROJECTS } from '@/data/design';
 import { WRITING_ARTICLES } from '@/data/writing';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,5 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...projectRoutes, ...writingRoutes];
+  const designRoutes: MetadataRoute.Sitemap = DESIGN_PROJECTS.map((design) => ({
+    url: `${SITE_URL}/design/${design.slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...designRoutes, ...writingRoutes];
 }

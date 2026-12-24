@@ -10,6 +10,7 @@ import {
   SKILL_GROUPS,
   isSafeExternalEndpoint,
 } from './portfolio';
+import { DESIGN_PROJECTS } from './design';
 import { WRITING_ARTICLES } from './writing';
 
 describe('portfolio data integrity', () => {
@@ -63,6 +64,14 @@ describe('portfolio data integrity', () => {
       expect(project.links.live).toMatch(/^https:\/\//);
       expect(project.links.github).toMatch(/^https:\/\//);
     }
+  });
+
+  it('includes the ByUs Figma design showcase with 9 screens and valid https links', () => {
+    const byus = DESIGN_PROJECTS.find((p) => p.slug === 'byus');
+    expect(byus).toBeDefined();
+    expect(byus?.screens).toHaveLength(9);
+    expect(byus?.links.figmaDesign).toMatch(/^https:\/\/www\.figma\.com\/design\//);
+    expect(byus?.links.figmaPrototype).toMatch(/^https:\/\/www\.figma\.com\/proto\//);
   });
 
   it('does not leak raw TODO(metric) placeholders into public UI data', () => {

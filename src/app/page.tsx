@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import heroBgDesktop from '@/assets/hero_window_bg.webp';
 import heroBgLight from '@/assets/hero_window_bg_light.webp';
 import { FocusStage } from '@/components/FocusStage';
+import { DESIGN_PROJECTS } from '@/data/design';
 import {
   CERTIFICATIONS,
   EDUCATION_HISTORY,
@@ -249,6 +250,85 @@ export default function HomePage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* UI/UX & Figma Prototype Showcase */}
+          <div className="mt-14 border-t border-line pt-10">
+            <h3 className="text-sm font-semibold text-ink-tertiary">UI/UX &amp; Figma Design</h3>
+            <div className="mt-5 space-y-6">
+              {DESIGN_PROJECTS.map((design) => (
+                <article
+                  key={design.slug}
+                  className="grid grid-cols-1 overflow-hidden rounded-xl border border-line bg-surface-elevated lg:grid-cols-12"
+                >
+                  <Link
+                    href={`/design/${design.slug}`}
+                    aria-label={`View ${design.name} UI/UX screens`}
+                    className="group block overflow-hidden bg-surface lg:col-span-6"
+                  >
+                    <Image
+                      src={design.cover}
+                      alt={design.coverAlt}
+                      width={960}
+                      height={600}
+                      className="aspect-[16/10] h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                    />
+                  </Link>
+
+                  <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-6">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="text-xs font-semibold text-accent">
+                        {design.category} · {design.role}
+                      </p>
+                      <span className="tabular-nums text-xs text-ink-tertiary">{design.year}</span>
+                    </div>
+
+                    <h4 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-ink">
+                      <Link
+                        href={`/design/${design.slug}`}
+                        className="transition-colors hover:text-accent"
+                      >
+                        {design.name}
+                      </Link>
+                    </h4>
+
+                    <p className="mt-3 text-pretty text-sm leading-[1.7] text-ink-secondary">
+                      {design.tagline}
+                    </p>
+
+                    <p className="mt-3 text-xs text-ink-tertiary">{design.tools.join(' · ')}</p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold">
+                      <a
+                        href={design.links.figmaPrototype}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-ink px-4 text-bg transition-colors hover:bg-accent hover:text-accent-ink"
+                      >
+                        Open prototype
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                      <a
+                        href={design.links.figmaDesign}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-line-strong px-4 text-ink transition-colors hover:border-ink"
+                      >
+                        Figma file
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                      <Link
+                        href={`/design/${design.slug}`}
+                        className="inline-flex min-h-[40px] items-center gap-1.5 px-2 text-ink-secondary underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink"
+                      >
+                        View all {design.screens.length} screens
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
 
           {/* Compact archive row for Badal Umroh (preserves existing shipped work without exceeding max 4 featured) */}
