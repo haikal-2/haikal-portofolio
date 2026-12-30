@@ -559,10 +559,10 @@ export const FOCUS_AREAS: FocusArea[] = [
     id: 'android',
     index: '03',
     label: 'Android Kotlin',
-    title: 'Native Android (Secondary)',
+    title: 'Android Mobile',
     description:
-      'Developing native Android applications with Kotlin, Jetpack Compose, Room local persistence, and Google ML Kit features alongside primary full-stack web work.',
-    note: 'Enables shipping connected experiences across web and native mobile clients.',
+      'Shipping Android applications with Kotlin, Jetpack Compose, and Google ML Kit features, including FitCast (Weather Outfit AI) published on Google Play alongside full-stack web work.',
+    note: 'Live on Google Play (app.project.kelompokgaul) with ML Kit Auto-Cut and weather outfit pairing.',
     stackLine: 'Kotlin · Jetpack Compose · Room · Google ML Kit',
   },
   {

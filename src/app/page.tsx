@@ -5,6 +5,7 @@ import heroBgDesktop from '@/assets/hero_window_bg.webp';
 import heroBgLight from '@/assets/hero_window_bg_light.webp';
 import { FocusStage } from '@/components/FocusStage';
 import { DESIGN_PROJECTS } from '@/data/design';
+import { MOBILE_APPS } from '@/data/mobile';
 import {
   CERTIFICATIONS,
   EDUCATION_HISTORY,
@@ -250,6 +251,78 @@ export default function HomePage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* Published Mobile App (Google Play) */}
+          <div className="mt-14 border-t border-line pt-10">
+            <h3 className="text-sm font-semibold text-ink-tertiary">
+              Published Mobile App (Google Play)
+            </h3>
+            <div className="mt-5 space-y-6">
+              {MOBILE_APPS.map((app) => (
+                <article
+                  key={app.slug}
+                  className="grid grid-cols-1 overflow-hidden rounded-xl border border-line bg-surface-elevated lg:grid-cols-12"
+                >
+                  <Link
+                    href={`/apps/${app.slug}`}
+                    aria-label={`View ${app.name} details and screenshots`}
+                    className="group block overflow-hidden bg-surface lg:col-span-6"
+                  >
+                    <Image
+                      src={app.cover}
+                      alt={app.coverAlt}
+                      width={960}
+                      height={600}
+                      className="aspect-[16/10] h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                    />
+                  </Link>
+
+                  <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-6">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className="text-xs font-semibold text-accent">
+                        {app.platform} · {app.role}
+                      </p>
+                      <span className="tabular-nums text-xs text-ink-tertiary">{app.year}</span>
+                    </div>
+
+                    <h4 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-ink">
+                      <Link
+                        href={`/apps/${app.slug}`}
+                        className="transition-colors hover:text-accent"
+                      >
+                        {app.name}
+                      </Link>
+                    </h4>
+
+                    <p className="mt-3 text-pretty text-sm leading-[1.7] text-ink-secondary">
+                      {app.tagline}
+                    </p>
+
+                    <p className="mt-3 text-xs text-ink-tertiary">{app.stack.join(' · ')}</p>
+
+                    <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold">
+                      <a
+                        href={app.playStoreUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-ink px-4 text-bg transition-colors hover:bg-accent hover:text-accent-ink"
+                      >
+                        Google Play
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                      <Link
+                        href={`/apps/${app.slug}`}
+                        className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-line-strong px-4 text-ink transition-colors hover:border-ink"
+                      >
+                        App showcase
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
 
           {/* UI/UX & Figma Prototype Showcase */}

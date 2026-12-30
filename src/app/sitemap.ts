@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { FEATURED_PROJECTS, SITE_URL } from '@/data/portfolio';
 import { DESIGN_PROJECTS } from '@/data/design';
+import { MOBILE_APPS } from '@/data/mobile';
 import { WRITING_ARTICLES } from '@/data/writing';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -30,5 +31,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...projectRoutes, ...designRoutes, ...writingRoutes];
+  const appRoutes: MetadataRoute.Sitemap = MOBILE_APPS.map((app) => ({
+    url: `${SITE_URL}/apps/${app.slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...appRoutes, ...designRoutes, ...writingRoutes];
 }

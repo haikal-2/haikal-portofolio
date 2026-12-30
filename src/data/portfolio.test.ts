@@ -11,6 +11,7 @@ import {
   isSafeExternalEndpoint,
 } from './portfolio';
 import { DESIGN_PROJECTS } from './design';
+import { MOBILE_APPS } from './mobile';
 import { WRITING_ARTICLES } from './writing';
 
 describe('portfolio data integrity', () => {
@@ -64,6 +65,15 @@ describe('portfolio data integrity', () => {
       expect(project.links.live).toMatch(/^https:\/\//);
       expect(project.links.github).toMatch(/^https:\/\//);
     }
+  });
+
+  it('includes the published FitCast Google Play app with 4 screenshots', () => {
+    const fitcast = MOBILE_APPS.find((app) => app.slug === 'fitcast');
+    expect(fitcast).toBeDefined();
+    expect(fitcast?.screens).toHaveLength(4);
+    expect(fitcast?.playStoreUrl).toBe(
+      'https://play.google.com/store/apps/details?id=app.project.kelompokgaul'
+    );
   });
 
   it('includes the ByUs Figma design showcase with 9 screens and valid https links', () => {

@@ -42,6 +42,19 @@ test('navigates to AI case study page and passes axe', async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
+test('renders FitCast Google Play app showcase and passes axe', async ({ page }) => {
+  await page.goto('/apps/fitcast');
+  await expect(
+    page.getByRole('heading', { level: 1, name: /FitCast - Weather Outfit AI/i })
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'App Screens' })).toBeVisible();
+
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+
 test('renders ByUs Figma UI/UX showcase and passes axe', async ({ page }) => {
   await page.goto('/design/byus');
   await expect(page.getByRole('heading', { level: 1, name: 'ByUs' })).toBeVisible();
